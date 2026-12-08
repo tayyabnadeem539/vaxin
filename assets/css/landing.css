@@ -1,0 +1,1151 @@
+/* ============================================================
+   VAXORA — MODERN VACCINATION PLATFORM THEME (Medical Cyan & Slate)
+   Tailored to exact reference mockup: White + Cyan (#22C1DC / #2EC5E9)
+   Loaded only by /index.php and scoped to body.vx-landing
+   ============================================================ */
+
+body.vx-landing {
+    --vx-primary:   #1e7786;
+    --vx-secondary: #127683;
+    --vx-mint:      #EAFBFE;
+    --vx-ice:       #F7FBFD;
+    --vx-bg:        #ffffffd5;
+    --vx-dark:      #111A30;
+    --vx-muted:     #718096;
+    --vx-deep:      #0E7490;
+    --vx-border:    rgba(0, 0, 0, 0.08);
+    --vx-shadow:    0 4px 16px rgba(0, 0, 0, 0.05);
+    --vx-card-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    --vx-ease:      cubic-bezier(0.22, 0.8, 0.3, 1);
+
+    /* Variable aliases mapped to reference theme */
+    --green-emerald: #20BDD9;
+    --green-bright:  #43D1E5;
+    --green-accent:  #20BDD9;
+    --green-soft:    #F8FAFC;
+    --green-glow:    rgba(0, 0, 0, 0.03);
+    --text-dark:     #111A30;
+    --text-body:     #334155;
+    --text-muted:    #718096;
+    --border-light:  rgba(32, 189, 217, 0.18);
+
+    background: var(--vx-bg);
+    color: var(--vx-dark);
+}
+
+.vx-landing h1, .vx-landing h2, .vx-landing h3, 
+.vx-landing h4, .vx-landing h5, .vx-landing h6 {
+    color: var(--vx-dark);
+}
+.vx-landing .text-dark    { color: var(--vx-dark) !important; }
+.vx-landing .text-muted   { color: var(--vx-muted) !important; }
+.vx-landing .text-success { color: var(--vx-secondary) !important; }
+
+/* Clean neutral background (no shiny glows) */
+.vx-landing::before {
+    display: none;
+}
+
+/* ============================================================
+   NAVBAR (Clean White + Cyan Accent)
+   ============================================================ */
+.vx-landing .vaxora-navbar {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--vx-border);
+}
+
+.vx-landing .vaxora-navbar .navbar-brand > div:first-child {
+    background: var(--vx-primary) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.vx-landing .vaxora-navbar .navbar-brand .text-dark {
+    color: #FFFFFF !important;
+}
+.vx-landing .brand-gradient {
+    color: var(--vx-dark);
+    font-weight: 700;
+}
+.vx-landing .brand-accent {
+    color: var(--vx-primary);
+    font-weight: 800;
+}
+
+.vx-landing .nav-link-vaxora {
+    color: var(--vx-muted) !important;
+    position: relative;
+    font-weight: 500;
+    font-size: 0.92rem;
+    transition: color 0.2s ease;
+}
+.vx-landing .nav-link-vaxora::after {
+    content: "";
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--vx-secondary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--vx-ease);
+}
+.vx-landing .nav-link-vaxora:hover,
+.vx-landing .nav-link-vaxora.active {
+    color: var(--vx-primary) !important;
+}
+.vx-landing .nav-link-vaxora:hover::after,
+.vx-landing .nav-link-vaxora.active::after {
+    transform: scaleX(1);
+}
+
+.vx-landing .vaxora-navbar .navbar-toggler i {
+    color: var(--vx-primary) !important;
+}
+
+.vx-landing .navbar .dropdown-menu {
+    background: #FFFFFF !important;
+    border: 1px solid var(--vx-border) !important;
+    border-radius: 14px;
+    box-shadow: var(--vx-shadow);
+    padding: 8px;
+    animation: vxLDrop 0.22s var(--vx-ease);
+}
+.vx-landing .navbar .dropdown-item {
+    color: var(--vx-dark) !important;
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-weight: 500;
+}
+.vx-landing .navbar .dropdown-item:hover {
+    background: var(--vx-mint);
+    color: var(--vx-primary) !important;
+}
+.vx-landing .navbar .dropdown-item.text-danger {
+    color: #e11d48 !important;
+}
+.vx-landing .navbar .dropdown-divider {
+    border-color: var(--vx-border) !important;
+    opacity: 1 !important;
+}
+
+/* ============================================================
+   BUTTONS (Cyan Pill Buttons)
+   ============================================================ */
+.vx-landing .btn {
+    border-radius: 12px;
+    transition: transform 0.25s var(--vx-ease), box-shadow 0.25s, background 0.25s, color 0.25s, border-color 0.25s;
+    font-weight: 600;
+}
+.vx-landing .btn:hover {
+    transform: translateY(-2px);
+}
+.vx-landing .btn-emerald {
+    background: linear-gradient(135deg, var(--vx-secondary), var(--vx-primary));
+    color: #FFFFFF !important;
+    border: 0;
+    box-shadow: 0 8px 22px rgba(34, 193, 220, 0.32);
+}
+.vx-landing .btn-emerald:hover {
+    box-shadow: 0 12px 28px rgba(34, 193, 220, 0.42);
+    filter: brightness(1.05);
+}
+.vx-landing .btn-outline-emerald {
+    background: #FFFFFF;
+    color: var(--vx-primary) !important;
+    border: 1.5px solid rgba(34, 193, 220, 0.45);
+}
+.vx-landing .btn-outline-emerald:hover {
+    background: var(--vx-mint);
+    border-color: var(--vx-primary);
+    color: var(--vx-primary) !important;
+}
+.vx-landing .btn-emerald-dark {
+    background: var(--vx-dark);
+    color: #FFFFFF !important;
+    border: 0;
+}
+.vx-landing .btn-emerald-dark:hover {
+    background: var(--vx-deep);
+}
+
+/* ============================================================
+   HERO SECTION (Matching Reference Image)
+   ============================================================ */
+#hero-section {
+    position: relative;
+    min-height: 86vh;
+    display: flex;
+    align-items: center;
+    background: #FFFFFF;
+    overflow: hidden;
+}
+
+/* Decorative background dots pattern (left side of reference design) */
+.vx-hero-dots {
+    position: absolute;
+    left: -20px;
+    top: 18%;
+    width: 140px;
+    height: 220px;
+    background-image: radial-gradient(var(--vx-secondary) 2px, transparent 2px);
+    background-size: 18px 18px;
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Vaccine tags pill row */
+.vx-hero-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1.25rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--vx-muted);
+}
+.vx-tag-item {
+    color: #475569;
+    transition: color 0.2s ease;
+}
+.vx-tag-item:hover {
+    color: var(--vx-primary);
+}
+.vx-tag-dot {
+    color: var(--vx-secondary);
+    font-size: 0.75rem;
+    line-height: 1;
+}
+
+/* Hero Title */
+.vx-hero-title {
+    font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--vx-dark);
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.025em;
+}
+.vx-cyan-text {
+    color: var(--vx-secondary);
+    position: relative;
+    display: inline-block;
+}
+
+/* Hero Subtitle */
+.vx-hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--vx-muted);
+    max-width: 540px;
+    margin-bottom: 2rem;
+}
+
+/* "Schedule your vaccination" Booking Bar */
+.vx-booking-heading {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--vx-dark);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vx-booking-box {
+    background: #FFFFFF;
+    border: 1px solid rgba(34, 193, 220, 0.24);
+    border-radius: 18px;
+    box-shadow: 0 16px 40px -10px rgba(15, 23, 42, 0.08), 0 0 1px 1px rgba(0,0,0,0.03);
+    padding: 8px 10px 8px 14px;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 10px;
+    position: relative;
+    z-index: 5;
+    max-width: 720px;
+}
+
+.vx-booking-col {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 4px 10px;
+    border-right: 1px solid rgba(0, 0, 0, 0.07);
+    display: flex;
+    flex-direction: column;
+}
+.vx-booking-col:nth-last-child(2) {
+    border-right: none;
+}
+.vx-booking-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #94A3B8;
+    text-transform: capitalize;
+    margin-bottom: 2px;
+}
+.vx-booking-field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--vx-dark);
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0;
+    width: 100%;
+}
+.vx-booking-field select,
+.vx-booking-field input {
+    border: none;
+    background: transparent;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--vx-dark);
+    outline: none;
+    width: 100%;
+    cursor: pointer;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.vx-booking-field i {
+    color: var(--vx-secondary);
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.vx-booking-btn {
+    background: linear-gradient(135deg, var(--vx-secondary), var(--vx-primary));
+    color: #FFFFFF !important;
+    border: 0;
+    border-radius: 12px;
+    padding: 13px 26px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    box-shadow: 0 6px 18px rgba(34, 193, 220, 0.35);
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.25s var(--vx-ease);
+}
+.vx-booking-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(34, 193, 220, 0.45);
+    filter: brightness(1.05);
+}
+
+/* ============================================================
+   3D 360 ROTATING SYRINGE & ORBITING CORONAVIRUSES STAGE
+   ============================================================ */
+.vx-syringe-3d-stage {
+    position: relative;
+    width: 100%;
+    height: clamp(480px, 72vh, 660px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+}
+
+#vx-syringe-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    cursor: grab;
+    touch-action: pan-y;
+    z-index: 2;
+}
+#vx-syringe-canvas:active {
+    cursor: grabbing;
+}
+
+/* Ambient glow disabled for normal matte finish */
+.vx-ambient-glow {
+    display: none;
+}
+
+/* Interactive Badge Hint */
+.vx-stage-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 15px;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 18px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--vx-border);
+    color: var(--vx-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 0 4px 16px rgba(34, 193, 220, 0.16);
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 5;
+    transition: transform 0.25s var(--vx-ease);
+}
+.vx-stage-hint i {
+    animation: vxSpinIcon 4s linear infinite;
+}
+@keyframes vxSpinIcon {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Floating Hotline Card */
+.vx-hotline-card {
+    position: absolute;
+    bottom: 12px;
+    right: 15px;
+    background: #FFFFFF;
+    border: 1px solid rgba(34, 193, 220, 0.22);
+    border-radius: 16px;
+    box-shadow: 0 16px 35px rgba(15, 23, 42, 0.10);
+    padding: 10px 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 6;
+    animation: vxFloatSmooth 6s ease-in-out infinite;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.vx-hotline-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 20px 42px rgba(34, 193, 220, 0.22);
+}
+.vx-hotline-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--vx-secondary), var(--vx-primary));
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 12px rgba(34, 193, 220, 0.35);
+}
+.vx-hotline-label {
+    font-size: 0.75rem;
+    color: var(--vx-muted);
+    font-weight: 500;
+    line-height: 1.2;
+}
+.vx-hotline-number {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--vx-dark);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+@keyframes vxFloatSmooth {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+
+/* ============================================================
+   CONTENT SECTIONS & CARDS (Clean White + Cyan Theme)
+   ============================================================ */
+.vx-landing .emerald-card {
+    background: #FFFFFF;
+    border: 1px solid var(--vx-border);
+    border-radius: 18px;
+    box-shadow: var(--vx-card-shadow);
+    color: var(--vx-dark);
+}
+.vx-landing .emerald-card h3,
+.vx-landing .emerald-card h4,
+.vx-landing .emerald-card h5 {
+    color: var(--vx-dark) !important;
+}
+
+.vx-landing .homepage-card {
+    transition: transform 0.35s var(--vx-ease), box-shadow 0.35s, border-color 0.35s;
+}
+.vx-landing .homepage-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(46, 197, 233, 0.5);
+    box-shadow: var(--vx-shadow);
+}
+
+.vx-landing .stat-icon-wrapper {
+    background: var(--vx-mint);
+    color: var(--vx-primary);
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.35s var(--vx-ease), background 0.3s, color 0.3s;
+}
+.vx-landing .homepage-card:hover .stat-icon-wrapper {
+    background: var(--vx-secondary);
+    color: #FFFFFF;
+    transform: scale(1.08) rotate(-6deg);
+}
+
+.vx-landing .stat-counter-number {
+    color: var(--vx-primary);
+    font-weight: 800;
+}
+
+.vx-landing .content-section-solid {
+    background: linear-gradient(180deg, var(--vx-mint) 0%, rgba(255,255,255,0.95) 100%);
+    border-top: 1px solid var(--vx-border);
+    border-bottom: 1px solid var(--vx-border);
+}
+
+/* CTA Block: Modern deep cyan gradient */
+.vx-landing .emerald-card-dark {
+    background: linear-gradient(125deg, var(--vx-deep) 0%, var(--vx-primary) 100%);
+    border: 0;
+    border-radius: 24px;
+    color: #FFFFFF;
+    box-shadow: 0 20px 45px rgba(34, 193, 220, 0.28);
+    position: relative;
+    overflow: hidden;
+}
+.vx-landing .emerald-card-dark::before {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    right: -90px;
+    top: -120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.22), transparent 70%);
+    pointer-events: none;
+}
+.vx-landing .emerald-card-dark h2,
+.vx-landing .emerald-card-dark .text-white {
+    color: #FFFFFF !important;
+}
+.vx-landing .emerald-card-dark .text-muted {
+    color: rgba(255, 255, 255, 0.88) !important;
+}
+.vx-landing .emerald-card-dark .badge-emerald {
+    background: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.4);
+}
+.vx-landing .emerald-card-dark .btn-emerald-bright {
+    background: #FFFFFF;
+    color: var(--vx-deep) !important;
+    border: 0;
+    font-weight: 700;
+}
+.vx-landing .emerald-card-dark .btn-emerald-bright:hover {
+    background: var(--vx-mint);
+}
+.vx-landing .emerald-card-dark .btn-outline-light {
+    color: #FFFFFF !important;
+    border: 1.5px solid rgba(255,255,255,0.7);
+    background: transparent;
+}
+.vx-landing .emerald-card-dark .btn-outline-light:hover {
+    background: #FFFFFF;
+    color: var(--vx-deep) !important;
+}
+
+/* ============================================================
+   TABLES & BADGES
+   ============================================================ */
+.vx-landing .vaxora-table {
+    --bs-table-color: var(--vx-dark);
+    color: var(--vx-dark);
+}
+.vx-landing .vaxora-table thead th {
+    background: var(--vx-mint);
+    color: var(--vx-deep);
+    border-bottom: 1px solid var(--vx-border);
+    font-weight: 700;
+}
+.vx-landing .vaxora-table tbody td {
+    color: var(--vx-dark);
+    border-bottom: 1px solid rgba(34, 193, 220, 0.12);
+}
+.vx-landing .vaxora-table tbody tr {
+    transition: background 0.2s;
+}
+.vx-landing .vaxora-table tbody tr:hover {
+    background: var(--vx-mint);
+}
+.vx-landing .vaxora-table tbody tr:hover td {
+    color: var(--vx-primary);
+}
+
+.vx-landing .badge-emerald {
+    background: var(--vx-mint);
+    color: var(--vx-deep);
+    border: 1px solid rgba(34, 193, 220, 0.35);
+    border-radius: 99px;
+    padding: 0.45rem 0.85rem;
+    font-weight: 600;
+}
+.vx-landing .badge-dark-neutral {
+    background: #F1F5F9;
+    color: #475569;
+    border: 1px solid #E2E8F0;
+    border-radius: 99px;
+    padding: 0.45rem 0.85rem;
+    font-weight: 600;
+}
+
+/* ============================================================
+   FOOTER (Modern Dark Slate Navy + Cyan Accent)
+   ============================================================ */
+.vx-landing footer {
+    position: relative;
+    z-index: 2;
+    background: #0F172A !important;
+    border-top: 1px solid rgba(255,255,255,0.08) !important;
+    color: rgba(255,255,255,0.85);
+}
+.vx-landing footer .text-muted {
+    color: rgba(255,255,255,0.65) !important;
+}
+.vx-landing footer .text-white,
+.vx-landing footer h6 {
+    color: #FFFFFF !important;
+}
+.vx-landing footer .brand-gradient {
+    color: #FFFFFF !important;
+}
+.vx-landing footer .brand-accent {
+    color: var(--vx-secondary) !important;
+}
+.vx-landing footer a.text-muted {
+    transition: color 0.2s, padding-left 0.2s;
+}
+.vx-landing footer a.text-muted:hover {
+    color: var(--vx-secondary) !important;
+    padding-left: 4px;
+}
+.vx-landing footer .text-success {
+    color: var(--vx-secondary) !important;
+}
+.vx-landing footer .emerald-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: none;
+}
+.vx-landing footer .emerald-card h6 {
+    color: #FFFFFF !important;
+}
+.vx-landing footer .badge-emerald,
+.vx-landing footer .badge-dark-neutral {
+    background: rgba(34, 193, 220, 0.18);
+    color: var(--vx-secondary);
+    border-color: rgba(34, 193, 220, 0.35);
+}
+.vx-landing footer .border-top {
+    border-color: rgba(255,255,255,0.1) !important;
+}
+
+.vx-landing section[id] {
+    scroll-margin-top: 90px;
+}
+
+.vx-landing .fs-7 { font-size: 0.8rem !important; }
+.vx-landing .fs-8 { font-size: 0.55rem !important; }
+
+/* ============================================================
+   RESPONSIVE DESIGN
+   ============================================================ */
+@media (max-width: 991.98px) {
+    #hero-section {
+        min-height: auto !important;
+        padding-top: 2rem !important;
+        padding-bottom: 3rem !important;
+    }
+    .vx-hero-title {
+        font-size: 2.3rem;
+    }
+    .vx-booking-box {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .vx-booking-col {
+        border-right: none;
+        border-bottom: 1px solid rgba(0,0,0,0.06);
+        padding: 8px 6px;
+    }
+    .vx-booking-col:nth-last-child(2) {
+        border-bottom: none;
+    }
+    .vx-booking-btn {
+        width: 100%;
+        margin-top: 6px;
+    }
+    .vx-hotline-card {
+        position: relative;
+        bottom: auto;
+        right: auto;
+        margin-top: 15px;
+    }
+    .vx-hero-dots {
+        display: none;
+    }
+}
+
+/* ============================================================
+   LOWER HOMEPAGE SECTIONS (VAXIN MEDICAL CYAN DESIGN SYSTEM)
+   ============================================================ */
+
+/* Section Tag & Headers */
+.vx-section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.95rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--vx-primary);
+    background: var(--vx-mint);
+    border: 1px solid rgba(32, 189, 217, 0.28);
+    border-radius: 30px;
+    margin-bottom: 0.85rem;
+}
+.vx-section-title {
+    color: var(--vx-dark);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+.vx-section-lead {
+    color: var(--vx-muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+/* 1. Trust & Statistics Ribbon */
+.vx-stats-ribbon {
+    background: var(--vx-ice);
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    position: relative;
+}
+.vx-stat-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    border-radius: 16px;
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.vx-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    border-color: var(--vx-primary);
+}
+.vx-stat-number {
+    font-size: 2.75rem;
+    font-weight: 800;
+    color: var(--vx-primary);
+    line-height: 1;
+    font-family: var(--font-heading, inherit);
+    margin-bottom: 0.35rem;
+}
+.vx-stat-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--vx-dark);
+    margin-bottom: 0.25rem;
+}
+.vx-stat-meta {
+    font-size: 0.78rem;
+    color: var(--vx-muted);
+}
+
+/* 2. Vaccine Matrix Section */
+.vx-matrix-wrap {
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+.vx-matrix-header {
+    background: #F8FAFC;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 1.25rem 1.75rem;
+}
+.vx-matrix-search-box {
+    position: relative;
+    max-width: 380px;
+}
+.vx-matrix-search-box i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--vx-primary);
+    font-size: 1rem;
+}
+.vx-matrix-search-input {
+    width: 100%;
+    padding: 0.65rem 1rem 0.65rem 2.6rem;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    background: #FFFFFF;
+    color: var(--vx-dark);
+    transition: all 0.2s ease;
+}
+.vx-matrix-search-input:focus {
+    outline: none;
+    border-color: var(--vx-primary);
+    box-shadow: 0 0 0 2px rgba(32, 189, 217, 0.2);
+}
+.vx-matrix-table {
+    margin-bottom: 0;
+}
+.vx-matrix-table th {
+    background: #F8FAFC;
+    color: var(--vx-dark);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 1.1rem 1.25rem;
+    border-bottom: 1px solid #E2E8F0;
+}
+.vx-matrix-table td {
+    padding: 1.1rem 1.25rem;
+    border-bottom: 1px solid #F1F5F9;
+    vertical-align: middle;
+    font-size: 0.92rem;
+}
+.vx-matrix-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+.vx-matrix-table tbody tr:hover {
+    background: #F8FAFC;
+}
+
+/* 3. Visual Timeline (How Vaxin Works) */
+.vx-timeline-wrap {
+    position: relative;
+}
+.vx-timeline-track {
+    position: absolute;
+    top: 48px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: #E2E8F0;
+    z-index: 1;
+}
+@media (max-width: 991.98px) {
+    .vx-timeline-track { display: none; }
+}
+.vx-timeline-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    padding: 2.25rem 1.6rem;
+    height: 100%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    position: relative;
+    z-index: 2;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+}
+.vx-timeline-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--vx-primary);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+.vx-timeline-badge {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    border: 2px solid var(--vx-primary);
+    color: var(--vx-primary);
+    font-size: 1.35rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.25s ease;
+}
+.vx-timeline-card:hover .vx-timeline-badge {
+    background: var(--vx-primary);
+    color: #FFFFFF;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* 4. Why Choose Vaxin (Editorial Split) */
+.vx-editorial-lead {
+    background: #111A30;
+    border: 1px solid #1E293B;
+    border-radius: 20px;
+    padding: 2.75rem 2.25rem;
+    color: #FFFFFF;
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+.vx-editorial-lead::after {
+    display: none;
+}
+.vx-pillar-row {
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    padding: 1.6rem 1.75rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    transition: all 0.25s ease;
+}
+.vx-pillar-row:last-child {
+    margin-bottom: 0;
+}
+.vx-pillar-row:hover {
+    transform: translateX(5px);
+    border-color: var(--vx-primary);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+}
+.vx-pillar-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 12px;
+    background: var(--vx-mint);
+    color: var(--vx-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    transition: all 0.25s ease;
+}
+.vx-pillar-row:hover .vx-pillar-icon {
+    background: var(--vx-primary);
+    color: #FFFFFF;
+}
+
+/* 5. Healthcare Centers & Partner Onboarding */
+.vx-center-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    padding: 1.85rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: all 0.25s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.vx-center-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--vx-primary);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+.vx-partner-banner {
+    background: #F8FAFC;
+    border: 1.5px dashed #CBD5E1;
+    border-radius: 16px;
+    padding: 2.25rem;
+    box-shadow: none;
+}
+
+/* 6. Health Insights & News */
+.vx-insight-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: all 0.25s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.vx-insight-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--vx-primary);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+.vx-insight-header {
+    background: #111A30;
+    border-bottom: 2px solid var(--vx-primary);
+    padding: 2rem 1.75rem;
+    color: #FFFFFF;
+    position: relative;
+}
+.vx-insight-badge {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    color: #43D1E5;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+}
+
+/* 7. Healthcare Voices & Testimonials */
+.vx-quote-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    padding: 2.25rem 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    transition: all 0.25s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.vx-quote-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--vx-primary);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+.vx-quote-avatar {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    background: var(--vx-primary);
+    color: #FFFFFF;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: none;
+}
+
+/* 8. Interactive FAQ Accordion */
+.vx-faq-accordion .accordion-item {
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px !important;
+    margin-bottom: 0.85rem;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+    transition: all 0.2s ease;
+}
+.vx-faq-accordion .accordion-item:hover {
+    border-color: var(--vx-primary);
+}
+.vx-faq-accordion .accordion-button {
+    font-weight: 700;
+    color: var(--vx-dark);
+    font-size: 1.02rem;
+    background: #FFFFFF;
+    padding: 1.25rem 1.5rem;
+    border: none;
+    box-shadow: none;
+    transition: all 0.2s ease;
+}
+.vx-faq-accordion .accordion-button:not(.collapsed) {
+    color: var(--vx-deep);
+    background: #F8FAFC;
+    box-shadow: none;
+}
+.vx-faq-accordion .accordion-button:focus {
+    box-shadow: none;
+    border-color: transparent;
+}
+.vx-faq-accordion .accordion-button::after {
+    background-size: 1rem;
+    transition: transform 0.2s ease;
+}
+.vx-faq-accordion .accordion-body {
+    padding: 1.25rem 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--vx-muted);
+    background: #FFFFFF;
+    border-top: 1px solid #F1F5F9;
+}
+
+/* 9. Final Call to Action */
+.vx-final-cta-banner {
+    background: #111A30;
+    border-radius: 20px;
+    padding: 4rem 2.5rem;
+    color: #FFFFFF;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #1E293B;
+}
+.vx-final-cta-banner::before,
+.vx-final-cta-banner::after {
+    display: none;
+}
+
+/* 10. Professional Footer */
+.vx-footer-pro {
+    background: #111A30 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #94A3B8;
+}
+.vx-footer-pro h6 {
+    color: #FFFFFF;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+.vx-footer-pro a {
+    color: #94A3B8;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: inline-block;
+}
+.vx-footer-pro a:hover {
+    color: var(--vx-secondary);
+    transform: translateX(3px);
+}
+.vx-footer-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(32, 189, 217, 0.2);
+    border-radius: 16px;
+    padding: 1.5rem;
+}

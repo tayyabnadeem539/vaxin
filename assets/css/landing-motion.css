@@ -1,0 +1,230 @@
+/* ============================================================
+   VAXIN — Homepage motion layer
+   Loaded only by /index.php, scoped to body.vx-landing.
+   Pure CSS transitions/keyframes (transform + opacity only).
+   Reveal states are applied by assets/js/landing-motion.js.
+   ============================================================ */
+
+body.vx-landing {
+    --vx-lift-shadow: 0 18px 38px -12px rgba(18, 118, 131, 0.22);
+    --vx-rv-dist: 26px;
+}
+@media (max-width: 767.98px) {
+    body.vx-landing { --vx-rv-dist: 14px; }
+}
+
+/* ---------- 1. Scroll reveal (animation-based, never fights hover transforms) ---------- */
+.vx-landing.vx-js .vx-rv { opacity: 0; }
+.vx-landing.vx-js .vx-rv.vx-in {
+    opacity: 1;
+    animation: vxReveal 0.75s var(--vx-ease) backwards;
+    animation-delay: calc(var(--i, 0) * 90ms);
+}
+@keyframes vxReveal {
+    from { opacity: 0; translate: 0 var(--vx-rv-dist); }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+/* ---------- 2. Section header text reveal (tag -> title mask -> lead) ---------- */
+.vx-landing.vx-js .vx-hd .vx-section-tag,
+.vx-landing.vx-js .vx-hd .vx-section-title,
+.vx-landing.vx-js .vx-hd .vx-section-lead { opacity: 0; }
+
+.vx-landing.vx-js .vx-hd.vx-in .vx-section-tag,
+.vx-landing.vx-js .vx-hd.vx-in .vx-section-lead {
+    opacity: 1;
+    animation: vxFadeUp 0.7s var(--vx-ease) backwards;
+}
+.vx-landing.vx-js .vx-hd.vx-in .vx-section-lead { animation-delay: 0.28s; }
+.vx-landing.vx-js .vx-hd.vx-in .vx-section-title {
+    opacity: 1;
+    animation: vxMaskUp 0.85s var(--vx-ease) 0.1s backwards;
+}
+@keyframes vxFadeUp {
+    from { opacity: 0; translate: 0 14px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+@keyframes vxMaskUp {
+    from { opacity: 0; translate: 0 0.45em; clip-path: inset(0 0 100% 0); }
+    to   { opacity: 1; translate: 0 0;      clip-path: inset(0 0 -0.3em 0); }
+}
+
+/* ---------- 3. Hero polish (GSAP in main.js already handles the entrance) ---------- */
+.vx-landing .vx-cyan-text::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0.04em;
+    height: 0.09em;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--vx-secondary), rgba(18, 118, 131, 0.15));
+    transform-origin: left;
+    animation: vxUnderline 0.9s var(--vx-ease) 1.2s both;
+}
+@keyframes vxUnderline {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+}
+
+/* Decorative dot grid: one slow, gentle drift */
+.vx-landing .vx-hero-dots { animation: vxDrift 11s ease-in-out infinite; }
+@keyframes vxDrift {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+}
+
+/* Booking box focus feedback */
+.vx-landing .vx-booking-box { transition: box-shadow 0.3s var(--vx-ease), border-color 0.3s; }
+.vx-landing .vx-booking-box:focus-within {
+    border-color: var(--vx-secondary);
+    box-shadow: 0 16px 40px -10px rgba(15, 23, 42, 0.1), 0 0 0 4px rgba(18, 118, 131, 0.12);
+}
+
+/* ---------- 4. Navbar indicator: sweep in from left, out to right ---------- */
+.vx-landing .nav-link-vaxora::after { transform-origin: right; }
+.vx-landing .nav-link-vaxora:hover::after,
+.vx-landing .nav-link-vaxora.active::after { transform-origin: left; }
+
+/* ---------- 5. Card hover lift (hover-capable devices only) ---------- */
+.vx-landing .vx-stat-card,
+.vx-landing .vx-timeline-card,
+.vx-landing .vx-center-card,
+.vx-landing .vx-insight-card,
+.vx-landing .vx-quote-card,
+.vx-landing .vx-pillar-row {
+    transition: transform 0.4s var(--vx-ease), box-shadow 0.4s var(--vx-ease),
+                border-color 0.3s ease, background-color 0.3s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+    .vx-landing .vx-stat-card:hover,
+    .vx-landing .vx-timeline-card:hover,
+    .vx-landing .vx-center-card:hover,
+    .vx-landing .vx-insight-card:hover,
+    .vx-landing .vx-quote-card:hover {
+        transform: translateY(-7px);
+        box-shadow: var(--vx-lift-shadow);
+        border-color: var(--vx-primary);
+    }
+    .vx-landing .vx-pillar-row:hover { transform: translateX(4px); }
+}
+
+/* ---------- 6. Image zoom utility (homepage has no <img> today; ready for future use) ---------- */
+.vx-landing .vx-img-zoom { overflow: hidden; }
+.vx-landing .vx-img-zoom img { transition: transform 0.7s var(--vx-ease); }
+@media (hover: hover) { .vx-landing .vx-img-zoom:hover img { transform: scale(1.06); } }
+
+/* ---------- 7. Buttons: sheen sweep + press feedback ---------- */
+.vx-landing .btn-emerald,
+.vx-landing .btn-emerald-dark,
+.vx-landing .btn-outline-emerald,
+.vx-landing .btn-outline-light,
+.vx-landing .vx-booking-btn { position: relative; }
+
+.vx-landing .btn-emerald::after,
+.vx-landing .btn-emerald-dark::after,
+.vx-landing .vx-booking-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.32) 50%, transparent 65%);
+    background-size: 260% 100%;
+    background-position: 160% 0;
+    transition: background-position 0.8s var(--vx-ease);
+}
+@media (hover: hover) {
+    .vx-landing .btn-emerald:hover::after,
+    .vx-landing .btn-emerald-dark:hover::after,
+    .vx-landing .vx-booking-btn:hover::after { background-position: -60% 0; }
+}
+.vx-landing .btn:active,
+.vx-landing .vx-booking-btn:active {
+    transform: translateY(0) scale(0.97);
+    transition-duration: 0.08s;
+}
+.vx-landing .btn:focus-visible,
+.vx-landing .vx-booking-btn:focus-visible {
+    outline: 3px solid rgba(18, 118, 131, 0.35);
+    outline-offset: 3px;
+}
+
+/* ---------- 8. CTA attention ring: 3 pulses once the banner is revealed ---------- */
+.vx-landing .vx-final-cta-banner .btn-emerald::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    border: 2px solid rgba(67, 209, 229, 0.7);
+    opacity: 0;
+    pointer-events: none;
+}
+.vx-landing .vx-final-cta-banner.vx-in .btn-emerald::before {
+    animation: vxRing 2.4s ease-out 1.2s 3;
+}
+.vx-landing .vx-final-cta-banner .btn-emerald:hover::before { animation: none; }
+@keyframes vxRing {
+    0%   { opacity: 0.8; transform: scale(1); }
+    100% { opacity: 0;   transform: scale(1.14, 1.35); }
+}
+
+/* ---------- 9. FAQ accordion ---------- */
+.vx-landing .vx-faq-accordion .accordion-item {
+    position: relative;
+    transition: border-color 0.3s ease, box-shadow 0.4s var(--vx-ease);
+}
+.vx-landing .vx-faq-accordion .accordion-item::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--vx-secondary);
+    transform: scaleY(0);
+    transform-origin: center;
+    transition: transform 0.4s var(--vx-ease);
+    z-index: 2;
+}
+.vx-landing .vx-faq-accordion .accordion-item:has(.accordion-button:not(.collapsed)) {
+    border-color: var(--vx-primary);
+    box-shadow: 0 10px 26px -14px rgba(18, 118, 131, 0.35);
+}
+.vx-landing .vx-faq-accordion .accordion-item:has(.accordion-button:not(.collapsed))::before { transform: scaleY(1); }
+.vx-landing .vx-faq-accordion .accordion-button {
+    transition: color 0.25s ease, background-color 0.3s ease, padding-left 0.3s var(--vx-ease);
+}
+@media (hover: hover) {
+    .vx-landing .vx-faq-accordion .accordion-button:hover { color: var(--vx-primary); padding-left: 1.75rem; }
+}
+.vx-landing .vx-faq-accordion .accordion-button::after { transition: transform 0.4s var(--vx-ease); }
+.vx-landing .vx-faq-accordion .collapsing { transition: height 0.4s var(--vx-ease); }
+
+/* ---------- 10. Icon micro-animations ---------- */
+.vx-landing .vx-stat-meta i,
+.vx-landing .vx-center-card .bi-hospital { display: inline-block; transition: transform 0.45s var(--vx-ease); }
+.vx-landing .vx-pillar-icon { transition: transform 0.45s var(--vx-ease), background-color 0.3s, color 0.3s, box-shadow 0.3s; }
+@media (hover: hover) and (pointer: fine) {
+    .vx-landing .vx-stat-card:hover .vx-stat-meta i { transform: scale(1.25) rotate(-8deg); }
+    .vx-landing .vx-center-card:hover .bi-hospital { transform: scale(1.18); }
+    .vx-landing .vx-pillar-row:hover .vx-pillar-icon {
+        transform: translateY(-3px) rotate(-6deg) scale(1.08);
+        box-shadow: 0 8px 18px -6px rgba(18, 118, 131, 0.4);
+    }
+    .vx-landing .vx-hotline-card:hover .vx-hotline-icon i { animation: vxRingPhone 0.7s ease-in-out; }
+}
+@keyframes vxRingPhone {
+    0%, 100% { transform: rotate(0); }
+    20% { transform: rotate(-14deg); } 40% { transform: rotate(12deg); }
+    60% { transform: rotate(-8deg); }  80% { transform: rotate(5deg); }
+}
+
+/* ---------- Reduced motion: no motion, everything visible ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .vx-landing *, .vx-landing *::before, .vx-landing *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+    .vx-landing .vx-rv,
+    .vx-landing .vx-hd .vx-section-tag,
+    .vx-landing .vx-hd .vx-section-title,
+    .vx-landing .vx-hd .vx-section-lead { opacity: 1 !important; }
+}

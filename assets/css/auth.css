@@ -1,0 +1,789 @@
+/**
+ * VAXIN — Premium Authentication Design System
+ * Interactive 3D Cartoon Doctor Character & Scientific Microorganism Environment
+ * 
+ * Strict Healthcare Color Palette:
+ * - Primary Teal:          #147D8A
+ * - Secondary Teal:        #1B8794
+ * - Dark Navy:             #172238
+ * - Main Background:       #F7F9FB
+ * - Card Background:       #FFFFFF
+ * - Border:                #E5EAF0
+ * - Light Teal Background: #EAF5F6
+ * - Primary Text:          #172238
+ * - Secondary Text:        #687589
+ */
+
+:root {
+    --vax-teal: #147D8A;
+    --vax-teal-hover: #1B8794;
+    --vax-teal-light: #EAF5F6;
+    --vax-teal-border: rgba(20, 125, 138, 0.25);
+    --vax-teal-accent: #43D1E5;
+    
+    --vax-navy: #172238;
+    --vax-navy-dark: #0F1726;
+    --vax-navy-light: #22314E;
+    
+    --vax-bg: #F7F9FB;
+    --vax-card-bg: #FFFFFF;
+    --vax-border: #E5EAF0;
+    --vax-border-subtle: #EDF2F7;
+    
+    --vax-text: #172238;
+    --vax-muted: #687589;
+    --vax-text-muted: #8E9BAE;
+    
+    --vax-success-bg: #E7F6EF;
+    --vax-success-text: #0F7A4D;
+    --vax-success-border: #A8DCC4;
+    
+    --vax-warning-bg: #FFF4DD;
+    --vax-warning-text: #8A5A00;
+    --vax-warning-border: #F3D8A0;
+    
+    --vax-danger-bg: #FDECEC;
+    --vax-danger-text: #B42323;
+    --vax-danger-border: #F4C2C2;
+    
+    --vax-radius-sm: 8px;
+    --vax-radius-md: 12px;
+    --vax-radius-lg: 20px;
+    --vax-radius-pill: 9999px;
+}
+
+/* ============================================================
+   GLOBAL BODY & VIEWPORT
+   ============================================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body.vax-auth-body {
+    background-color: var(--vax-bg) !important;
+    color: var(--vax-text) !important;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   SCIENTIFIC VIRUS & MICROORGANISM ANIMATED BACKGROUND
+   ============================================================ */
+.vax-auth-bg-environment {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 15%, #F0F9FA 0%, #F7F9FB 55%, #EDF3F7 100%);
+}
+
+/* Ambient Radial Glows */
+.vax-bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.55;
+    pointer-events: none;
+}
+.vax-bg-glow-teal {
+    width: 480px;
+    height: 480px;
+    background: rgba(20, 125, 138, 0.12);
+    top: -100px;
+    left: -100px;
+}
+.vax-bg-glow-navy {
+    width: 550px;
+    height: 550px;
+    background: rgba(23, 34, 56, 0.06);
+    bottom: -150px;
+    right: -100px;
+}
+.vax-bg-glow-cyan {
+    width: 380px;
+    height: 380px;
+    background: rgba(67, 209, 229, 0.10);
+    top: 40%;
+    right: 5%;
+}
+
+/* Soft Clinical Grid Pattern */
+.vax-bg-grid-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(to right, rgba(20, 125, 138, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 125, 138, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85) 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85) 20%, transparent 75%);
+}
+
+/* Floating Elements Positioning */
+.vax-floating-elem {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.vax-pos-tl {
+    top: 8%;
+    left: 7%;
+    animation: vaxFloatSlow 18s ease-in-out infinite alternate;
+}
+.vax-pos-rc {
+    top: 50%;
+    right: 7%;
+    animation: vaxFloatSlow 22s ease-in-out infinite alternate-reverse;
+}
+.vax-pos-bl {
+    bottom: 6%;
+    left: 8%;
+    filter: blur(4px);
+    opacity: 0.7;
+    animation: vaxFloatBob 14s ease-in-out infinite alternate;
+}
+.vax-pos-tr {
+    top: 12%;
+    right: 9%;
+    animation: vaxFloatBob 16s ease-in-out infinite alternate;
+}
+.vax-pos-lc {
+    top: 58%;
+    left: 8%;
+    animation: vaxFloatBob 19s ease-in-out infinite alternate-reverse;
+}
+
+/* Rotations for Virus Particles */
+.vax-rotate-slow {
+    animation: vaxSpin 40s linear infinite;
+    transform-origin: center center;
+}
+.vax-rotate-reverse {
+    animation: vaxSpinReverse 32s linear infinite;
+    transform-origin: center center;
+}
+
+@keyframes vaxSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+@keyframes vaxSpinReverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+}
+@keyframes vaxFloatSlow {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-24px) rotate(4deg); }
+    100% { transform: translateY(12px) rotate(-4deg); }
+}
+@keyframes vaxFloatBob {
+    0% { transform: translateY(0px) translateX(0px); }
+    50% { transform: translateY(-16px) translateX(8px); }
+    100% { transform: translateY(8px) translateX(-6px); }
+}
+
+/* Floating Shield Emblem */
+.vax-micro-shield {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--vax-teal-border);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 8px 16px;
+    border-radius: var(--vax-radius-pill);
+    box-shadow: 0 10px 25px -5px rgba(20, 125, 138, 0.12);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--vax-teal);
+    letter-spacing: 0.06em;
+}
+.vax-micro-shield i {
+    font-size: 1.1rem;
+    color: var(--vax-teal);
+}
+
+/* Floating Cross and Bubble Particles */
+.vax-particle-cross {
+    color: var(--vax-teal);
+    opacity: 0.35;
+    font-size: 1rem;
+    font-weight: 900;
+}
+.vax-p1 { top: 22%; left: 24%; animation: vaxFloatSlow 12s infinite; }
+.vax-p2 { top: 78%; left: 28%; animation: vaxFloatBob 15s infinite; opacity: 0.25; }
+.vax-p3 { top: 28%; right: 26%; animation: vaxFloatSlow 14s infinite; }
+.vax-p4 { top: 74%; right: 22%; animation: vaxFloatBob 18s infinite; opacity: 0.3; }
+
+.vax-bubble {
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.9), rgba(20, 125, 138, 0.18));
+    border: 1px solid rgba(20, 125, 138, 0.15);
+}
+.vax-b1 { width: 18px; height: 18px; top: 35%; left: 16%; animation: vaxFloatBob 10s infinite; }
+.vax-b2 { width: 28px; height: 28px; top: 68%; right: 18%; animation: vaxFloatSlow 16s infinite; }
+.vax-b3 { width: 14px; height: 14px; top: 15%; right: 38%; animation: vaxFloatBob 13s infinite; }
+.vax-b4 { width: 22px; height: 22px; bottom: 12%; left: 42%; animation: vaxFloatSlow 15s infinite; }
+.vax-b5 { width: 12px; height: 12px; top: 48%; left: 3%; animation: vaxFloatBob 11s infinite; }
+
+/* ============================================================
+   CENTERED CARD WRAPPER & MAIN LAYOUT
+   ============================================================ */
+.vax-auth-center-wrap {
+    width: 100%;
+    max-width: 480px;
+    padding: 24px 16px 40px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: auto;
+}
+
+.vax-auth-center-wrap.vax-auth-wide {
+    max-width: 680px;
+}
+
+/* ============================================================
+   INTERACTIVE DOCTOR CHARACTER
+   ============================================================ */
+.vax-doctor-container {
+    position: relative;
+    margin-bottom: -28px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.vax-doctor-badge-floating {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFFFF;
+    border: 1px solid var(--vax-teal-border);
+    padding: 5px 12px;
+    border-radius: var(--vax-radius-pill);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--vax-teal);
+    letter-spacing: 0.04em;
+    box-shadow: 0 6px 16px rgba(20, 125, 138, 0.12);
+    margin-bottom: -10px;
+    position: relative;
+    z-index: 12;
+    animation: vaxFloatBob 4s ease-in-out infinite alternate;
+}
+
+.vax-live-pulse {
+    width: 7px;
+    height: 7px;
+    background-color: #10B981;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+    animation: vaxPulse 2s infinite;
+}
+
+@keyframes vaxPulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.vax-doctor-svg {
+    display: block;
+    width: 220px;
+    height: 185px;
+    overflow: visible;
+    filter: drop-shadow(0 14px 24px rgba(23, 34, 56, 0.10));
+}
+
+/* 3D Head Group Perspective */
+#docHeadGroup {
+    transform-origin: 110px 105px;
+    transform-style: preserve-3d;
+    transition: transform 0.08s ease-out;
+}
+
+/* Pupils */
+#docPupilL, #docPupilR {
+    transition: transform 0.06s ease-out;
+    transform-origin: 0 0;
+}
+
+/* Eyelids (Closed vs Open) */
+.doc-eyelid {
+    transform-origin: 0px -14px;
+    transform: scaleY(0);
+    transition: transform 0.14s ease-in-out;
+}
+
+/* Natural Blink */
+.vax-doctor-container.blinking .doc-eyelid {
+    transform: scaleY(1) !important;
+}
+
+/* Doctor Excited State on Button Hover */
+.vax-doctor-container.doctor-excited {
+    transform: translateY(-6px) scale(1.02);
+}
+.vax-doctor-container.doctor-excited #docMouthSmile {
+    d: path("M 98 103 C 104 116 116 116 122 103");
+    stroke-width: 3px;
+}
+
+/* Arms & Hands Animation for Covering Eyes */
+.doc-hand-arm {
+    transition: transform 0.42s cubic-bezier(0.34, 1.45, 0.64, 1);
+    transform-origin: 50% 180px;
+}
+
+/* Normal Resting Position: hands rest cutely on card rim */
+.doc-hand-left {
+    transform: translate(0, 0) rotate(0deg);
+}
+.doc-hand-right {
+    transform: translate(0, 0) rotate(0deg);
+}
+
+/* ============================================================
+   PASSWORD PRIVACY: DOCTOR COVERS EYES
+   ============================================================ */
+.vax-doctor-container.covering-eyes .doc-hand-left {
+    transform: translate(30px, -68px) rotate(-32deg);
+}
+.vax-doctor-container.covering-eyes .doc-hand-right {
+    transform: translate(-30px, -68px) rotate(32deg);
+}
+.vax-doctor-container.covering-eyes .doc-eyelid {
+    transform: scaleY(1);
+}
+.vax-doctor-container.covering-eyes #docBrowL {
+    transform: translateY(2px) rotate(4deg);
+}
+.vax-doctor-container.covering-eyes #docBrowR {
+    transform: translateY(2px) rotate(-4deg);
+}
+
+/* ============================================================
+   PASSWORD PEEK: ONE EYE PEEKS CUTELY
+   ============================================================ */
+.vax-doctor-container.peeking .doc-hand-left {
+    transform: translate(25px, -46px) rotate(-16deg) !important;
+}
+.vax-doctor-container.peeking #docEyelidL {
+    transform: scaleY(0) !important;
+}
+
+/* ============================================================
+   AUTHENTICATION CARD
+   ============================================================ */
+.vax-auth-card {
+    background-color: var(--vax-card-bg);
+    border: 1px solid var(--vax-border);
+    border-radius: var(--vax-radius-lg);
+    box-shadow: 
+        0 24px 50px -12px rgba(23, 34, 56, 0.09),
+        0 4px 12px -2px rgba(23, 34, 56, 0.04);
+    width: 100%;
+    padding: 44px 38px 36px;
+    position: relative;
+    z-index: 5;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+@media (max-width: 576px) {
+    .vax-auth-card {
+        padding: 34px 22px 28px;
+        border-radius: var(--vax-radius-md);
+    }
+}
+
+/* Card Header */
+.vax-auth-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.vax-card-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    margin-bottom: 14px;
+}
+
+.vax-brand-icon-box {
+    width: 40px;
+    height: 40px;
+    background: var(--vax-teal);
+    color: #FFFFFF;
+    border-radius: var(--vax-radius-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 12px rgba(20, 125, 138, 0.28);
+}
+
+.vax-brand-text {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--vax-navy);
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.vax-brand-text span {
+    color: var(--vax-teal);
+}
+
+.vax-auth-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--vax-navy);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+}
+
+.vax-auth-subtitle {
+    font-size: 0.88rem;
+    color: var(--vax-muted);
+    margin-bottom: 0;
+    line-height: 1.45;
+}
+
+/* Role Badge */
+.vax-role-indicator-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    background-color: var(--vax-teal-light);
+    color: var(--vax-teal);
+    border-radius: var(--vax-radius-pill);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+}
+
+/* ============================================================
+   ROLE SELECTOR PILLS / TABS
+   ============================================================ */
+.vax-role-pills {
+    display: flex;
+    background-color: var(--vax-bg);
+    border: 1px solid var(--vax-border);
+    border-radius: var(--vax-radius-pill);
+    padding: 4px;
+    margin-bottom: 24px;
+    gap: 4px;
+}
+
+.vax-role-pill-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: var(--vax-radius-pill);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--vax-muted);
+    text-decoration: none;
+    border: none;
+    background: transparent;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.vax-role-pill-btn:hover {
+    color: var(--vax-navy);
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+.vax-role-pill-btn.active {
+    background-color: var(--vax-teal);
+    color: #FFFFFF;
+    box-shadow: 0 4px 10px rgba(20, 125, 138, 0.25);
+    font-weight: 700;
+}
+
+/* ============================================================
+   FORM FIELDS & INPUTS
+   ============================================================ */
+.vax-form-group {
+    margin-bottom: 20px;
+}
+
+.vax-form-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--vax-navy);
+    margin-bottom: 7px;
+}
+
+.vax-form-label span.req {
+    color: #E11D48;
+    margin-left: 3px;
+}
+
+.vax-forgot-link {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--vax-teal);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.vax-forgot-link:hover {
+    color: var(--vax-teal-hover);
+    text-decoration: underline;
+}
+
+.vax-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.vax-input-icon {
+    position: absolute;
+    left: 14px;
+    color: var(--vax-text-muted);
+    font-size: 1.05rem;
+    pointer-events: none;
+    display: inline-flex;
+    align-items: center;
+    z-index: 2;
+    transition: color 0.2s ease;
+}
+
+.vax-input {
+    width: 100%;
+    height: 48px;
+    padding: 10px 42px 10px 42px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--vax-text);
+    background-color: #FFFFFF;
+    border: 1px solid var(--vax-border);
+    border-radius: var(--vax-radius-md);
+    outline: none;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.vax-input:hover {
+    border-color: #CBD5E1;
+}
+
+.vax-input:focus {
+    border-color: var(--vax-teal);
+    box-shadow: 0 0 0 3.5px var(--vax-teal-border);
+    background-color: #FFFFFF;
+}
+
+.vax-input-group:focus-within .vax-input-icon {
+    color: var(--vax-teal);
+}
+
+.vax-input::placeholder {
+    color: #94A3B8;
+    font-weight: 400;
+}
+
+.vax-password-toggle {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    color: var(--vax-text-muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--vax-radius-sm);
+    transition: all 0.15s ease;
+    z-index: 3;
+}
+
+.vax-password-toggle:hover {
+    color: var(--vax-navy);
+    background-color: var(--vax-teal-light);
+}
+
+/* Custom Checkbox */
+.vax-checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--vax-muted);
+    cursor: pointer;
+    user-select: none;
+}
+
+.vax-checkbox {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--vax-teal);
+    cursor: pointer;
+    margin: 0;
+}
+
+/* ============================================================
+   SUBMIT BUTTON & ACTIONS
+   ============================================================ */
+.vax-btn-submit {
+    width: 100%;
+    height: 48px;
+    background: linear-gradient(135deg, var(--vax-teal) 0%, var(--vax-teal-hover) 100%);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--vax-radius-md);
+    font-size: 0.94rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 6px 18px rgba(20, 125, 138, 0.25);
+    margin-top: 6px;
+}
+
+.vax-btn-submit:hover {
+    background: linear-gradient(135deg, #116B76 0%, #177C88 100%);
+    box-shadow: 0 8px 24px rgba(20, 125, 138, 0.35);
+    transform: translateY(-1.5px);
+}
+
+.vax-btn-submit:active {
+    transform: translateY(1px);
+    box-shadow: 0 3px 8px rgba(20, 125, 138, 0.25);
+}
+
+/* ============================================================
+   ALERTS & FEEDBACK MESSAGES
+   ============================================================ */
+.vax-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: var(--vax-radius-md);
+    font-size: 0.84rem;
+    line-height: 1.45;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+}
+
+.vax-alert-danger {
+    background-color: var(--vax-danger-bg);
+    border-color: var(--vax-danger-border);
+    color: var(--vax-danger-text);
+}
+
+.vax-alert-success {
+    background-color: var(--vax-success-bg);
+    border-color: var(--vax-success-border);
+    color: var(--vax-success-text);
+}
+
+.vax-alert i {
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* ============================================================
+   CARD FOOTER & BOTTOM NAVIGATION
+   ============================================================ */
+.vax-card-footer {
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--vax-border-subtle);
+}
+
+.vax-footer-text {
+    font-size: 0.84rem;
+    color: var(--vax-muted);
+    margin-bottom: 0;
+}
+
+.vax-footer-link {
+    font-weight: 700;
+    color: var(--vax-teal);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.vax-footer-link:hover {
+    color: var(--vax-teal-hover);
+    text-decoration: underline;
+}
+
+.vax-footer-security {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+    font-size: 0.74rem;
+    color: var(--vax-text-muted);
+}
+
+.vax-footer-security i {
+    color: var(--vax-teal);
+}
+
+/* ============================================================
+   MULTI-COLUMN REGISTRATION FORM STYLING
+   ============================================================ */
+.vax-form-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.vax-form-col {
+    flex: 1;
+}
+
+@media (max-width: 600px) {
+    .vax-form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}

@@ -1,0 +1,9 @@
+# Environment variables and sensitive email/database configurations
+.env
+config/mail_local.php
+
+# Composer dependencies
+/vendor/
+
+# Local logs
+*.log
